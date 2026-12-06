@@ -132,4 +132,5 @@ if (require.main === module) {
   main();
 } else {
   module.exports = router; // export router for testing
+  module.exports.main = main;
 }
