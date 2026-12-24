@@ -41,7 +41,7 @@ function load({ nodeEnv = "test", startupMessage = false, metrics = false } = {}
     };
     Object.assign(expressMock, realExpress);
     jest.doMock("express", () => expressMock);
-    jest.doMock("node-schedule", () => ({ scheduleJob }));
+    jest.doMock("node-cron", () => ({ schedule: scheduleJob }));
     jest.doMock("prometheus-api-metrics", () => apiMetrics);
     jest.doMock("../telegram.js", () => telegram);
     jest.doMock("../valheim.js", () => valheim);
