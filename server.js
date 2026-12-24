@@ -3,7 +3,7 @@
 require("dotenv-defaults").config();
 
 const express = require("express");
-const schedule = require("node-schedule");
+const schedule = require("node-cron");
 const apiMetrics = require("prometheus-api-metrics");
 const git = require("git-last-commit");
 
@@ -19,7 +19,7 @@ const router = express.Router();
 
 // Only schedule a job if not running tests
 if (!config.isTest) {
-  const job = schedule.scheduleJob(config.valheim.queryCron, function () {
+  schedule.schedule(config.valheim.queryCron, function () {
     valheim.queryServer();
   });
 }
@@ -132,4 +132,5 @@ if (require.main === module) {
   main();
 } else {
   module.exports = router; // export router for testing
+  module.exports.main = main;
 }
