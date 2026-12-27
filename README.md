@@ -156,7 +156,7 @@ info directly from the local `.git` directory instead.
 ## Used Libraries
 
 - query server data: [node-GameDig](https://github.com/gamedig/node-gamedig)
-- cronjobs: [node-schedule](https://github.com/node-schedule/node-schedule)
+- cronjobs: [node-cron](https://github.com/node-cron/node-cron)
 - web framework: [express](https://github.com/expressjs/express)
 - http client: [axios](https://github.com/axios/axios)
 - env variable handling: [dotenv-defaults](https://github.com/mrsteele/dotenv-defaults)
